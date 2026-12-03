@@ -66,8 +66,9 @@ void FileTasks::FillBinaryFileWithRandomNumbers(const std::string& file_path,
                                                 int count, int min_value,
                                                 int max_value) {
   std::ofstream output(file_path, std::ios::binary);
+  int number = 0;
   for (int i = 0; i < count; ++i) {
-    int number = GenerateRandomNumber(min_value, max_value);
+    number = GenerateRandomNumber(min_value, max_value);
     output.write(reinterpret_cast<const char*>(&number), sizeof(number));
   }
 }
@@ -126,10 +127,12 @@ int FileTasks::FindColumnWithMostMultiplesOfIndexSum(
   int matrix_size = static_cast<int>(matrix.size());
   int best_column_number = 1;
   int best_multiples_count = -1;
+  int multiples_count = 0;
+  int index_sum = 0;
   for (int column_number = 1; column_number <= matrix_size; ++column_number) {
-    int multiples_count = 0;
+    multiples_count = 0;
     for (int row_number = 1; row_number <= matrix_size; ++row_number) {
-      int index_sum = row_number + column_number;
+      index_sum = row_number + column_number;
       if (matrix[row_number - 1][column_number - 1] % index_sum == 0) {
         ++multiples_count;
       }
@@ -145,12 +148,17 @@ int FileTasks::FindColumnWithMostMultiplesOfIndexSum(
 void FileTasks::FillToysFile(const std::string& file_path) {
   const int name_count = static_cast<int>(std::size(kToyNames));
   std::ofstream output(file_path, std::ios::binary);
+  int name_index = 0;
+  int price = 0;
+  int min_age = 0;
+  int max_age = 0;
+  Toy toy = {};
   for (int i = 0; i < kToyCount; ++i) {
-    int name_index = GenerateRandomNumber(0, name_count - 1);
-    int price = GenerateRandomNumber(kMinPrice, kMaxPrice);
-    int min_age = GenerateRandomNumber(0, kMaxMinAge);
-    int max_age = min_age + GenerateRandomNumber(1, kMaxAgeSpan);
-    Toy toy = MakeToy(kToyNames[name_index], price, min_age, max_age);
+    name_index = GenerateRandomNumber(0, name_count - 1);
+    price = GenerateRandomNumber(kMinPrice, kMaxPrice);
+    min_age = GenerateRandomNumber(0, kMaxMinAge);
+    max_age = min_age + GenerateRandomNumber(1, kMaxAgeSpan);
+    toy = MakeToy(kToyNames[name_index], price, min_age, max_age);
     output.write(reinterpret_cast<const char*>(&toy), sizeof(toy));
   }
 }
